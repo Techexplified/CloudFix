@@ -1,0 +1,40 @@
+[
+  {
+    "id": "10300",
+    "name": "Finance approvals",
+    "owner": "asmith",
+    "shared": true,
+    "gadgets": [
+      {
+        "title": "Awaiting approval",
+        "type": "com.atlassian.jira.gadgets:filter-results-gadget",
+        "filterId": "10200"
+      },
+      {
+        "title": "Created vs resolved",
+        "type": "com.atlassian.jira.gadgets:created-vs-resolved-issues-chart-gadget",
+        "filterName": "FIN - Awaiting approval"
+      }
+    ]
+  },
+  {
+    "id": "10301",
+    "name": "Ops incidents wall",
+    "owner": "bkhan",
+    "shared": true,
+    "gadgets": [
+      {
+        "title": "Open incidents",
+        "type": "com.atlassian.jira.gadgets:filter-results-gadget",
+        "filterId": "10201"
+      }
+    ]
+  },
+  {
+    "id": "10302",
+    "name": "Alex personal",
+    "owner": "asmith",
+    "shared": false,
+    "gadgets": []
+  }
+]

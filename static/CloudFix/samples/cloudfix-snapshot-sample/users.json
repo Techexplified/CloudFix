@@ -1,0 +1,17 @@
+[
+  {
+    "username": "asmith",
+    "displayName": "Alex Smith",
+    "active": true
+  },
+  {
+    "username": "bkhan",
+    "displayName": "Bilal Khan",
+    "active": true
+  },
+  {
+    "username": "cnguyen",
+    "displayName": "Chi Nguyen",
+    "active": false
+  }
+]

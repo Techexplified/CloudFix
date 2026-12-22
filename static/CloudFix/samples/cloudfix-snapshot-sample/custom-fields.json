@@ -1,0 +1,81 @@
+[
+  {
+    "id": "customfield_10002",
+    "name": "Story Points",
+    "type": "com.atlassian.jira.plugin.system.customfieldtypes:float",
+    "contexts": []
+  },
+  {
+    "id": "customfield_10100",
+    "name": "Cost Center",
+    "type": "com.atlassian.jira.plugin.system.customfieldtypes:select",
+    "contexts": [
+      {
+        "name": "Default",
+        "projects": [
+          "FIN"
+        ],
+        "options": [
+          "CC-100 Finance",
+          "CC-200 IT",
+          "CC-300 People"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "customfield_10101",
+    "name": "Approval Level",
+    "type": "com.atlassian.jira.plugin.system.customfieldtypes:radiobuttons",
+    "contexts": [
+      {
+        "name": "Default",
+        "projects": [
+          "FIN"
+        ],
+        "options": [
+          "Manager",
+          "Director",
+          "CFO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "customfield_10102",
+    "name": "Affected Services",
+    "type": "com.atlassian.jira.plugin.system.customfieldtypes:multiselect",
+    "contexts": [
+      {
+        "name": "Default",
+        "projects": [
+          "OPS"
+        ],
+        "options": [
+          "Email",
+          "VPN",
+          "Payroll",
+          "Website"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "customfield_10103",
+    "name": "Incident Start",
+    "type": "com.atlassian.jira.plugin.system.customfieldtypes:datetime",
+    "contexts": []
+  },
+  {
+    "id": "customfield_10104",
+    "name": "Vendor Reference",
+    "type": "com.atlassian.jira.plugin.system.customfieldtypes:textfield",
+    "contexts": []
+  },
+  {
+    "id": "customfield_10008",
+    "name": "Epic Link",
+    "type": "com.pyxis.greenhopper.jira:gh-epic-link",
+    "contexts": []
+  }
+]

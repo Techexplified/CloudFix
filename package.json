@@ -1,0 +1,27 @@
+{
+  "name": "global-full-page-custom-ui",
+  "title": "Global full page custom UI",
+  "description": "Template for Global full page for custom UI",
+  "link": "https://developer.atlassian.com/platform/forge/manifest-reference/modules/global-full-page/",
+  "version": "1.2.6",
+  "main": "index.js",
+  "license": "MIT",
+  "private": true,
+  "devDependencies": {
+    "eslint": "^8.56.0",
+    "eslint-plugin-react-hooks": "^4.6.0"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.0",
+    "@forge/events": "^3.0.13",
+    "@forge/kvs": "^2.1.4",
+    "@forge/llm": "^1.1.1",
+    "@forge/resolver": "2.0.2"
+  },
+  "scripts": {
+    "test": "node test/run.cjs",
+    "dev": "node scripts/dev.mjs",
+    "build-exporter": "node scripts/build-exporter.mjs",
+    "cloud-sample": "node scripts/cloud-sample.mjs"
+  }
+}

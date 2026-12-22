@@ -1,0 +1,22 @@
+[
+  {
+    "name": "jira-software-users",
+    "memberCount": 240
+  },
+  {
+    "name": "jira-administrators",
+    "memberCount": 4
+  },
+  {
+    "name": "finance-team",
+    "memberCount": 18
+  },
+  {
+    "name": "ops-oncall",
+    "memberCount": 9
+  },
+  {
+    "name": "contractors-2019",
+    "memberCount": 0
+  }
+]

@@ -1,0 +1,178 @@
+[
+  {
+    "name": "FIN: Approval Workflow",
+    "projects": [
+      "FIN"
+    ],
+    "statuses": [
+      "To Do",
+      "Awaiting Approval",
+      "In Progress",
+      "Done",
+      "Rejected"
+    ],
+    "transitions": [
+      {
+        "name": "Create",
+        "from": [],
+        "to": "To Do",
+        "validators": [],
+        "conditions": [],
+        "postFunctions": [
+          {
+            "type": "com.atlassian.jira.workflow.function.issue.IssueCreateFunction"
+          }
+        ]
+      },
+      {
+        "name": "Submit for approval",
+        "from": [
+          "To Do"
+        ],
+        "to": "Awaiting Approval",
+        "validators": [
+          {
+            "type": "com.atlassian.jira.workflow.validator.FieldRequiredValidator"
+          },
+          {
+            "type": "com.innovalog.jmwe.plugins.validators.FieldHasBeenModifiedValidator",
+            "app": "com.innovalog.jmwe.jira-misc-workflow-extensions"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "com.atlassian.jira.workflow.condition.AllowOnlyReporter"
+          }
+        ],
+        "postFunctions": [
+          {
+            "type": "com.innovalog.jmwe.plugins.functions.SetFieldValueFunction",
+            "app": "com.innovalog.jmwe.jira-misc-workflow-extensions"
+          }
+        ]
+      },
+      {
+        "name": "Approve",
+        "from": [
+          "Awaiting Approval"
+        ],
+        "to": "In Progress",
+        "validators": [
+          {
+            "type": "com.atlassian.jira.workflow.validator.PermissionValidator"
+          }
+        ],
+        "conditions": [
+          {
+            "type": "com.onresolve.jira.groovy.GroovyCondition",
+            "app": "com.onresolve.jira.groovy.groovyrunner"
+          }
+        ],
+        "postFunctions": [
+          {
+            "type": "com.onresolve.jira.groovy.GroovyFunctionPlugin",
+            "app": "com.onresolve.jira.groovy.groovyrunner"
+          }
+        ]
+      },
+      {
+        "name": "Reject",
+        "from": [
+          "Awaiting Approval"
+        ],
+        "to": "Rejected",
+        "validators": [],
+        "conditions": [],
+        "postFunctions": []
+      },
+      {
+        "name": "Done",
+        "from": [
+          "In Progress"
+        ],
+        "to": "Done",
+        "validators": [],
+        "conditions": [],
+        "postFunctions": []
+      }
+    ]
+  },
+  {
+    "name": "OPS: Incident Workflow",
+    "projects": [
+      "OPS"
+    ],
+    "statuses": [
+      "To Do",
+      "In Progress",
+      "In Review",
+      "Done"
+    ],
+    "transitions": [
+      {
+        "name": "Start work",
+        "from": [
+          "To Do"
+        ],
+        "to": "In Progress",
+        "validators": [],
+        "conditions": [],
+        "postFunctions": []
+      },
+      {
+        "name": "Send to review",
+        "from": [
+          "In Progress"
+        ],
+        "to": "In Review",
+        "validators": [
+          {
+            "type": "com.atlassian.jira.workflow.validator.FieldRequiredValidator"
+          }
+        ],
+        "conditions": [],
+        "postFunctions": []
+      },
+      {
+        "name": "Resolve",
+        "from": [
+          "In Review"
+        ],
+        "to": "Done",
+        "validators": [],
+        "conditions": [],
+        "postFunctions": []
+      }
+    ]
+  },
+  {
+    "name": "Software Simplified Workflow for Project MKT",
+    "projects": [
+      "MKT"
+    ],
+    "statuses": [
+      "To Do",
+      "In Progress",
+      "Done"
+    ],
+    "transitions": [
+      {
+        "name": "Any to Done",
+        "from": [],
+        "to": "Done",
+        "validators": [],
+        "conditions": [],
+        "postFunctions": []
+      }
+    ]
+  },
+  {
+    "name": "Old Change Workflow",
+    "projects": [],
+    "statuses": [
+      "To Do",
+      "Done"
+    ],
+    "transitions": []
+  }
+]

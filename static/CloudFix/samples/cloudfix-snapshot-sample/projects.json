@@ -1,0 +1,18 @@
+[
+  {
+    "key": "FIN",
+    "name": "Finance Operations"
+  },
+  {
+    "key": "OPS",
+    "name": "IT Operations"
+  },
+  {
+    "key": "HR",
+    "name": "People Team"
+  },
+  {
+    "key": "MKT",
+    "name": "Marketing"
+  }
+]

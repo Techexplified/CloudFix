@@ -1,0 +1,15 @@
+{
+  "name": "cloudfix-exporter",
+  "version": "1.0.0",
+  "description": "Exports a Jira Data Center site's configuration as a CloudFix snapshot zip",
+  "private": true,
+  "type": "module",
+  "bin": { "cloudfix-export": "bin/cloudfix-export.mjs" },
+  "engines": { "node": ">=18.17" },
+  "scripts": {
+    "export": "node bin/cloudfix-export.mjs",
+    "bundle": "node ../scripts/build-exporter.mjs"
+  },
+  "files": ["bin", "lib", "dist", "README.md"],
+  "license": "MIT"
+}

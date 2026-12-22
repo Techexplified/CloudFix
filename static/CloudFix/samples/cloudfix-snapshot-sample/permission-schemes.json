@@ -1,0 +1,67 @@
+[
+  {
+    "name": "FIN Permission Scheme",
+    "projects": [
+      "FIN"
+    ],
+    "grants": [
+      {
+        "permission": "BROWSE_PROJECTS",
+        "holderType": "group",
+        "holder": "finance-team"
+      },
+      {
+        "permission": "CREATE_ISSUES",
+        "holderType": "group",
+        "holder": "finance-team"
+      },
+      {
+        "permission": "TRANSITION_ISSUES",
+        "holderType": "projectRole",
+        "holder": "Approvers"
+      },
+      {
+        "permission": "ADMINISTER_PROJECTS",
+        "holderType": "projectRole",
+        "holder": "Administrators"
+      },
+      {
+        "permission": "DELETE_ISSUES",
+        "holderType": "user",
+        "holder": "asmith"
+      }
+    ]
+  },
+  {
+    "name": "Default Permission Scheme",
+    "projects": [
+      "OPS",
+      "MKT",
+      "HR"
+    ],
+    "grants": [
+      {
+        "permission": "BROWSE_PROJECTS",
+        "holderType": "applicationRole"
+      },
+      {
+        "permission": "CREATE_ISSUES",
+        "holderType": "applicationRole"
+      },
+      {
+        "permission": "EDIT_ISSUES",
+        "holderType": "applicationRole"
+      },
+      {
+        "permission": "ASSIGN_ISSUES",
+        "holderType": "projectRole",
+        "holder": "Developers"
+      },
+      {
+        "permission": "ADMINISTER_PROJECTS",
+        "holderType": "projectRole",
+        "holder": "Administrators"
+      }
+    ]
+  }
+]

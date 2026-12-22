@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-16T15:50:15.941Z",
+  "exporter": {
+    "name": "cloudfix-sample",
+    "version": "1.0.0"
+  },
+  "source": {
+    "product": "jira-datacenter",
+    "version": "9.12.4",
+    "baseUrl": "https://jira.example.com",
+    "title": "Example Corp Jira (sample)"
+  },
+  "categories": [
+    {
+      "name": "projects",
+      "file": "projects.json",
+      "count": 4,
+      "status": "complete",
+      "sha256": "eefb20c1190817e83613dbde2f257d866e9613f4117ca95245ea8e2b392be033"
+    },
+    {
+      "name": "statuses",
+      "file": "statuses.json",
+      "count": 6,
+      "status": "complete",
+      "sha256": "371a6af2656142860a63adab1a87a59652b1ed2407e178e966da59778e06cfe5"
+    },
+    {
+      "name": "workflows",
+      "file": "workflows.json",
+      "count": 4,
+      "status": "complete",
+      "sha256": "8f762a46733144730ec0f6724424dec11780ce586c2f8f03df0f08b4946106d0"
+    },
+    {
+      "name": "customFields",
+      "file": "custom-fields.json",
+      "count": 7,
+      "status": "complete",
+      "sha256": "1d918604135fe5d5e4c335430eda2b8a6722ebb4dccad56a4b6024813664cd50"
+    },
+    {
+      "name": "filters",
+      "file": "filters.json",
+      "count": 4,
+      "status": "complete",
+      "sha256": "867d260818aece85399504b1a8bd69589a8d62b1d35e372fda7349c1817f974d"
+    },
+    {
+      "name": "permissionSchemes",
+      "file": "permission-schemes.json",
+      "count": 2,
+      "status": "complete",
+      "sha256": "42425a2906c4729717720f7c425935e5f2c4af61e2d8eea047837f8cfdf51824"
+    },
+    {
+      "name": "groups",
+      "file": "groups.json",
+      "count": 5,
+      "status": "complete",
+      "sha256": "79f9e8cf841cdbcaad50dd67553b5c91d845cb254906cbda7bed77255afb1b0a"
+    },
+    {
+      "name": "users",
+      "file": "users.json",
+      "count": 3,
+      "status": "complete",
+      "sha256": "10d4a5a77d831e9e5b621512cffc934425c49de1307917c01c192deafa25648b"
+    },
+    {
+      "name": "dashboards",
+      "file": "dashboards.json",
+      "count": 3,
+      "status": "complete",
+      "sha256": "546bc27f178466d6ad2754863cb79323c18fc2f2a6481c6b1b2c18b89738785c"
+    }
+  ]
+}

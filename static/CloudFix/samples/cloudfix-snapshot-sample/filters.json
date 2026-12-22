@@ -1,0 +1,30 @@
+[
+  {
+    "id": "10200",
+    "name": "FIN - Awaiting approval",
+    "owner": "asmith",
+    "jql": "project = FIN AND status = \"Awaiting Approval\" ORDER BY created ASC",
+    "shared": true
+  },
+  {
+    "id": "10201",
+    "name": "OPS - Open incidents",
+    "owner": "bkhan",
+    "jql": "project = OPS AND resolution = Unresolved AND assignee = bkhan",
+    "shared": true
+  },
+  {
+    "id": "10202",
+    "name": "MKT - Campaign backlog",
+    "owner": "cnguyen",
+    "jql": "project = MKT AND sprint is EMPTY",
+    "shared": true
+  },
+  {
+    "id": "10203",
+    "name": "My open work",
+    "owner": "asmith",
+    "jql": "assignee = currentUser() AND resolution = Unresolved",
+    "shared": false
+  }
+]

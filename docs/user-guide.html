@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudFix documentation</title>
+<meta name="claude:search" content="User documentation for CloudFix, a Forge app for Jira Cloud that finds configuration problems left after a migration from Jira Data Center. It explains running a health scan, the four checks, findings, linked Jira issues, the health report, the Data Center snapshot and data handling. A product help page with a section menu, a workflow strip and reference tables.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--soft:light-dark(#f4f6f9,#171c22);--ink:light-dark(#172b4d,#dee4ea);--muted:light-dark(#505f79,#9fadbc);--line:light-dark(#dfe3e8,#2c333a);--blue:light-dark(#0c66e4,#579dff);--band:light-dark(#0c66e4,#0b2a57);--bandInk:#ffffff;--crit:#c9372c;--high:#e56910;--med:#d4a106;--low:#1d7afc;--ok:light-dark(#1f845a,#4bce97)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+header.band{background:var(--band);color:var(--bandInk);padding-bottom:0}
+header h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 12px;font-weight:700}
+header p{max-width:62ch;margin:0 0 8px;font-size:17px;opacity:.95}
+header .meta{font-size:14px;opacity:.85;margin-bottom:24px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:var(--bg);color:var(--ink);border-radius:12px 12px 0 0;overflow:hidden;box-shadow:0 -1px 0 rgba(255,255,255,.2)}
+.flow div{padding:20px 18px 22px;border-right:1px solid var(--line)}
+.flow div:last-child{border-right:0}
+.flow b{display:block;font-size:18px;margin-bottom:4px}
+.flow span{font-size:14px;color:var(--muted)}
+.flow i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-weight:700;font-size:14px;margin-bottom:10px}
+nav.scroll{display:flex;gap:4px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);white-space:nowrap}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 10px;border-radius:6px}
+nav a:hover,nav a:focus-visible{background:var(--soft);outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5;justify-content:center}}
+section{border-bottom:1px solid var(--line)}
+section:nth-of-type(even){background:var(--soft)}
+h2{font-size:clamp(26px,3.2vw,34px);line-height:1.1;margin:0 0 14px}
+h3{font-size:18px;margin:26px 0 6px}
+p,li{max-width:72ch}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px 36px}
+.tbl{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+th{font-weight:600;background:var(--soft)}
+tr:last-child td{border-bottom:0}
+code{font:14px/1.4 ui-monospace,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0}
+pre code{background:none;padding:0}
+.code{position:relative;margin:10px 0}
+.code button{position:absolute;top:6px;right:6px;font:600 13px Inter,sans-serif;padding:6px 10px;min-height:32px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+.sev{display:flex;flex-direction:column;gap:8px;margin:12px 0;max-width:520px}
+.sev div{display:grid;grid-template-columns:90px minmax(0,1fr) 40px;align-items:center;gap:10px;font-size:15px}
+.sev s{display:block;height:10px;border-radius:5px;text-decoration:none}
+.note{border-left:3px solid var(--blue);padding:4px 0 4px 14px;color:var(--muted);margin:14px 0}
+ol li,ul li{margin-bottom:6px}
+footer{padding:28px max(5vw,16px);color:var(--muted);font-size:14px}
+@media(max-width:700px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow div:nth-child(2){border-right:0}.flow div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <h1>CloudFix documentation</h1>
+    <p>CloudFix finds the configuration problems a migration from Jira Data Center leaves behind in Jira Cloud. It reports each one with evidence and a fix, and tracks it through Jira until a re-check confirms it is gone.</p>
+    <p class="meta">For Jira Cloud site administrators · Runs on Atlassian (Forge) · No data leaves the platform</p>
+    <div class="flow" aria-label="How CloudFix works">
+      <div><i>1</i><b>Scan</b><span>Four read-only checks of your Cloud configuration, optionally compared with a Data Center snapshot.</span></div>
+      <div><i>2</i><b>Review</b><span>Unique findings, ranked by a rule-based priority score, with the evidence behind each.</span></div>
+      <div><i>3</i><b>Fix in Jira</b><span>Assign an owner, create or link a Jira issue. Status and owner follow the issue.</span></div>
+      <div><i>4</i><b>Re-check</b><span>Run the check again. A finding is Resolved only when the problem is no longer found.</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#start">Getting started</a><a href="#checks">Checks</a><a href="#findings">Findings</a><a href="#jira">Jira issues</a><a href="#report">Health report</a><a href="#snapshot">Data Center snapshot</a><a href="#privacy">Data and security</a><a href="#help">Troubleshooting</a>
+</nav>
+
+<main>
+<section id="start" class="band"><div class="wrap">
+  <h2>Getting started</h2>
+  <div class="cols">
+    <div>
+      <h3>Requirements</h3>
+      <ul>
+        <li>A Jira Cloud site.</li>
+        <li>The <strong>Administer Jira</strong> global permission. CloudFix checks it on every request; other users cannot open it.</li>
+        <li>For the Data Center comparison: Node.js 18.17 or later on a computer that can reach your Data Center site, and a Data Center administrator account.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>First scan</h3>
+      <ol>
+        <li>Install CloudFix from the Atlassian Marketplace.</li>
+        <li>In Jira, open <strong>Apps → CloudFix</strong>.</li>
+        <li>Go to <strong>Run scan</strong>, keep all four checks selected and start the scan.</li>
+        <li>Open <strong>All findings</strong> or the <strong>Health report</strong> when it finishes.</li>
+      </ol>
+    </div>
+  </div>
+  <h3>Pages</h3>
+  <div class="tbl"><table class="stack">
+    <thead><tr><th>Page</th><th>What it is for</th></tr></thead>
+    <tbody>
+      <tr><td>Overview</td><td>Health score, findings by severity and category, and what to do next.</td></tr>
+      <tr><td>Connections</td><td>The Jira Cloud connection, and the upload of a Data Center snapshot.</td></tr>
+      <tr><td>Run scan</td><td>Choose the checks and start a scan. Shows progress per check.</td></tr>
+      <tr><td>All findings</td><td>Every unique finding, with filters for severity, status, category and owner.</td></tr>
+      <tr><td>Configuration</td><td>Every rule evaluated, and with a snapshot, Data Center and Cloud side by side.</td></tr>
+      <tr><td>Health report</td><td>Score, severity breakdown, executive summary and exports.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Scans run in the background, up to 15 minutes per check, so large sites are read in full. You can close CloudFix while a scan runs; the result is picked up when you open it again.</p>
+</div></section>
+
+<section id="checks" class="band"><div class="wrap">
+  <h2>Four checks cover the areas migrations break</h2>
+  <p>Every check only reads Jira. Without a snapshot, CloudFix checks Cloud on its own; with one, it also compares each object with Data Center.</p>
+  <div class="tbl"><table class="stack">
+    <thead><tr><th>Check</th><th>Jira Cloud alone</th><th>With a Data Center snapshot</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Configuration reconciliation</strong></td><td>Duplicate custom fields, leftover "(migrated)" names, required fields missing from create screens</td><td>Projects, custom fields, field types, name clashes with built-in fields, select options</td></tr>
+      <tr><td><strong>JQL &amp; filter validation</strong></td><td>Shared filter JQL (strict validation), inactive filter and dashboard owners, dashboards shared with deleted projects</td><td>Shared filters, shared dashboards, gadgets whose filter is missing or broken</td></tr>
+      <tr><td><strong>Workflow integrity</strong></td><td>Transitions to missing statuses, app-provided rules, duplicate statuses, unused workflows</td><td>Statuses and categories, workflows, transitions, target statuses, validators, app rules</td></tr>
+      <tr><td><strong>Permission &amp; group validation</strong></td><td>Grants to missing groups, anonymous access, inactive or unknown users</td><td>Groups (Cloud default groups recognised), permission schemes, grants</td></tr>
+    </tbody>
+  </table></div>
+  <p>If an area cannot be read, for example because of a permission or a time limit, it is listed in the scan limitations rather than reported as clean.</p>
+</div></section>
+
+<section id="findings" class="band"><div class="wrap">
+  <h2>Findings are grouped, ranked and explained</h2>
+  <p>Related detections are merged into one unique finding: one missing status used by ten workflows is one finding with ten detections. Each finding shows the affected objects and projects, the evidence, and the steps to fix it.</p>
+  <div class="cols">
+    <div>
+      <h3>Priority score (0–100)</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Part</th><th>Up to</th></tr></thead>
+        <tbody>
+          <tr><td>Severity</td><td>40</td></tr>
+          <tr><td>Projects affected</td><td>30</td></tr>
+          <tr><td>Objects affected</td><td>20</td></tr>
+          <tr><td>Evidence confidence</td><td>10</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div>
+      <h3>Statuses</h3>
+      <ul>
+        <li><strong>Open</strong>: found and not yet worked on.</li>
+        <li><strong>In Progress</strong>: being fixed; set by hand or by the linked Jira issue.</li>
+        <li><strong>Resolved</strong>: a re-check or a later scan no longer finds the problem. It cannot be set by hand before a passing re-check.</li>
+        <li><strong>Accepted Risk</strong>: a decision to leave it. Jira issue changes do not move it.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Re-check</h3>
+  <p>On a finding, <strong>Re-run check</strong> runs its check again. If the problem is gone the finding becomes Resolved; if a Resolved finding is found again by a re-check or scan, it is reopened. If the check could not read everything in time, the result is reported as inconclusive and nothing changes.</p>
+  <h3>AI explanations</h3>
+  <p>Explanations and the executive summary are written by Forge LLM from the scan evidence only. They are marked as AI-assisted and never change a finding's status or score.</p>
+</div></section>
+
+<section id="jira" class="band"><div class="wrap">
+  <h2>Jira issues drive the status and the owner</h2>
+  <p>Each finding can have one primary Jira issue. Open the finding, then <strong>Create Jira issue</strong> or <strong>Link existing issue</strong>. Issues are created as you, so Jira applies your permissions and shows you as the reporter; CloudFix adds the label <code>cloudfix</code> when the create screen has it.</p>
+  <div class="tbl"><table class="stack">
+    <thead><tr><th>In Jira</th><th>In CloudFix</th></tr></thead>
+    <tbody>
+      <tr><td>Issue created with an assignee</td><td>That person becomes the finding's owner.</td></tr>
+      <tr><td>Existing issue linked</td><td>Its current assignee becomes the owner. An unassigned issue leaves the owner as it was.</td></tr>
+      <tr><td>Issue reassigned</td><td>The owner changes to the new assignee. An owner set in CloudFix stays until the assignee changes in Jira.</td></tr>
+      <tr><td>Status category To Do</td><td>Finding is Open (a newly linked To Do issue does not move it back).</td></tr>
+      <tr><td>Status category In Progress</td><td>Finding is In Progress.</td></tr>
+      <tr><td>Status category Done</td><td>Finding is Resolved if a re-check already confirmed the fix; otherwise it stays In Progress until a re-check or scan does.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Linked issues are read when CloudFix opens and when you open a finding. Unlinking keeps the finding's status and owner.</p>
+</div></section>
+
+<section id="report" class="band"><div class="wrap">
+  <h2>The health report is a diagnostic estimate</h2>
+  <p>The migration health score starts at 100 and subtracts a penalty for each unique finding, by severity:</p>
+  <div class="sev" aria-label="Penalty per finding">
+    <div><span>Critical</span><s style="width:100%;background:var(--crit)"></s><strong>6</strong></div>
+    <div><span>High</span><s style="width:50%;background:var(--high)"></s><strong>3</strong></div>
+    <div><span>Medium</span><s style="width:25%;background:var(--med)"></s><strong>1.5</strong></div>
+    <div><span>Low</span><s style="width:8.3%;background:var(--low)"></s><strong>0.5</strong></div>
+  </div>
+  <p>It is based on rule-based checks and is not a migration guarantee. The report also shows the severity breakdown, findings by category, the executive summary and every finding by priority.</p>
+  <h3>Export</h3>
+  <ul>
+    <li><strong>Report (HTML)</strong>: the full report with evidence. Open it and print to PDF.</li>
+    <li><strong>Findings (CSV)</strong>: one row per finding, for Excel or Google Sheets.</li>
+    <li><strong>Scan data (JSON)</strong>: complete scan results for other tools.</li>
+  </ul>
+</div></section>
+
+<section id="snapshot" class="band"><div class="wrap">
+  <h2>Compare with Data Center using a snapshot</h2>
+  <p>A snapshot is a zip of your Data Center configuration: one JSON file per category and a <code>manifest.json</code>. CloudFix opens and validates it in your browser, stores it in the app's Forge storage, and compares it with Cloud at the next scan. Zips up to 25 MB are accepted.</p>
+  <h3>Create it with the exporter</h3>
+  <ol>
+    <li>In CloudFix, open <strong>Connections → Download exporter</strong> (<code>cloudfix-export.mjs</code>, one file, no dependencies) and copy it to a computer that can reach Data Center.</li>
+    <li>In Data Center, create a personal access token with an administrator account: <em>Profile → Personal access tokens → Create token</em>. Give it a short expiry; the exporter only reads. On Jira before 8.14, use <code>--user &lt;username&gt;</code> instead.</li>
+    <li>Run the export in the folder where the zip should be saved, and paste the token when asked (it is not shown or saved):
+      <div class="code"><button type="button" data-copy>Copy</button><pre><code>node cloudfix-export.mjs --url https://jira.example.com</code></pre></div>
+    </li>
+    <li>Upload <code>cloudfix-snapshot-&lt;date&gt;.zip</code> on <strong>Connections</strong>, run a scan, then revoke the token.</li>
+  </ol>
+  <p>The exporter makes only GET requests to the Jira REST API and writes the zip on that computer; it sends nothing anywhere else. Where the API has gaps (dashboard gadgets, or workflow XML behind single sign-on), it marks the category as partial and prints the database queries that complete it. Run <code>node cloudfix-export.mjs --help</code> for every option.</p>
+  <div class="cols">
+    <div>
+      <h3>Build it by hand</h3>
+      <p>If you cannot run the exporter, open the steps on <strong>Connections</strong> and use <strong>Download example</strong>. Edit the example JSON files to match your Data Center configuration, zip them with <code>manifest.json</code>, and upload. The example has no checksums, so edited files still pass validation.</p>
+    </div>
+    <div>
+      <h3>Try it without Data Center</h3>
+      <p><strong>Create a test snapshot</strong> on Connections builds a snapshot from your Cloud site itself. Uploading it compares Cloud with its own copy, so it should show no differences.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="privacy" class="band"><div class="wrap">
+  <h2>Your data stays on Atlassian</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li>CloudFix runs on Atlassian Forge and makes no calls outside Atlassian.</li>
+        <li>Scan results, finding status, owners, Jira links and the snapshot are kept in the app's Forge storage on your site.</li>
+        <li>AI text is generated with Forge LLM, inside the platform.</li>
+        <li>Only Jira administrators can open the app.</li>
+        <li><strong>Connections → Disconnect</strong> stops CloudFix reading Jira and removes everything it stored. Nothing in Jira changes.</li>
+      </ul>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>Scope</th><th>Used for</th></tr></thead>
+      <tbody>
+        <tr><td><code>read:jira-work</code></td><td>Projects, filters, dashboards, issues</td></tr>
+        <tr><td><code>write:jira-work</code></td><td>Creating the linked Jira issues</td></tr>
+        <tr><td><code>read:jira-user</code></td><td>Owners, assignees, inactive users</td></tr>
+        <tr><td><code>manage:jira-configuration</code></td><td>Reading workflows, fields, screens and schemes</td></tr>
+        <tr><td><code>storage:app</code></td><td>Saving scans and the snapshot</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <p class="note"><code>manage:jira-configuration</code> is the scope Jira requires to read administration settings. CloudFix does not change configuration; the only thing it writes to Jira is the issues you create.</p>
+</div></section>
+
+<section id="help" class="band"><div class="wrap">
+  <h2>Troubleshooting</h2>
+  <div class="tbl"><table class="stack">
+    <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>CloudFix says you need to be a Jira administrator</td><td>Ask a site admin for the Administer Jira global permission.</td></tr>
+      <tr><td>A check is listed as not finished or limited</td><td>The area could not be read in time or with your permissions. Run the scan again; the limitation names what was skipped.</td></tr>
+      <tr><td>Re-check is inconclusive</td><td>The check hit its time limit. Try again later; the status is unchanged.</td></tr>
+      <tr><td>Snapshot: "does not match the checksum"</td><td>A file was changed after export. Export again, or remove the <code>sha256</code> values from <code>manifest.json</code> if you edited it on purpose.</td></tr>
+      <tr><td>Snapshot: "manifest.json was not found"</td><td>Zip the data files together with <code>manifest.json</code>, at the top of the zip or in one folder.</td></tr>
+      <tr><td>A category shows as partial</td><td>Run the database queries the exporter prints, then export again with <code>--db-export</code>.</td></tr>
+      <tr><td>Can't create a Jira issue</td><td>You need permission to create issues in that project. Fields CloudFix cannot fill are listed in the form.</td></tr>
+      <tr><td>Status or owner did not update</td><td>Open the finding to read the linked issue again, or reload CloudFix.</td></tr>
+    </tbody>
+  </table></div>
+  <p>For anything else, use the support link on CloudFix's Atlassian Marketplace listing.</p>
+</div></section>
+</main>
+
+<footer>CloudFix by Explified for Jira Cloud. Jira and Atlassian are trademarks of Atlassian; CloudFix is not made by Atlassian.</footer>
+
+<script>
+{
+  for (const b of document.querySelectorAll('[data-copy]')) {
+    b.addEventListener('click', async () => {
+      const text = b.nextElementSibling.textContent;
+      try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Select and copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
+  }
+}
+</script>
+</body>
+</html>

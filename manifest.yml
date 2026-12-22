@@ -1,0 +1,49 @@
+modules:
+  jira:globalPage:
+    - key: cloud-fix-hello-world-global-full-page-custom-ui
+      title: CloudFix
+      resource: main
+      resolver:
+        function: resolver
+      layout: blank
+      icon: resource:main;logo.png
+
+  llm:
+    - key: cloudfix-llm
+      model:
+        - claude
+
+  # Each diagnostic check of a scan runs as an async event, so large sites get up to
+  # 15 minutes per check instead of the 25 seconds a resolver call allows.
+  consumer:
+    - key: cloudfix-scan-consumer
+      queue: cloudfix-scan
+      function: scan-worker
+
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: scan-worker
+      handler: index.scanWorker
+      timeoutSeconds: 900
+resources:
+  - key: main
+    path: static/CloudFix/build
+    tunnel:
+      port: 3000
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work              # create the linked Jira issues
+    - read:jira-user
+    - manage:jira-configuration    # workflows, fields, screens and schemes need admin-level read access
+    - storage:app
+  content:
+    styles:
+      - 'unsafe-inline'
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 512
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/cc8ff171-d019-4846-a301-fd17dabb48f3
